@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOAT — Scene 284: Sleep Haven &amp; The Mindful Reset</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Courier Prime"', 'Courier', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            haven: {
+              deep: '#070c13',
+              water: '#0d1926',
+              mist: '#16283a',
+              lamp: '#eab664',
+              amber: '#c78b38',
+              reed: '#6da38d',
+              moon: '#dce8f2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Gentle meditative breath pulse for Sleep Haven indicator */
+    @keyframes havenBreath {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    .breath-orb {
+      animation: havenBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes slideCrossfade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-enter {
+      animation: slideCrossfade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle range slider styling */
+    input[type="range"].haven-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(234, 182, 100, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].haven-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #eab664;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(234, 182, 100, 0.5);
+    }
+
+    input[type="range"].haven-slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border: none;
+      border-radius: 50%;
+      background: #eab664;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(234, 182, 100, 0.5);
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 12, 19, 0.65);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(234, 182, 100, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(234, 182, 100, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-haven-deep text-haven-moon font-sans antialiased selection:bg-haven-lamp/30 selection:text-haven-lamp min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Top Sanctuary Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-haven-deep/85 border-b border-haven-lamp/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Scene Badge -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-haven-lamp/15 border border-haven-lamp/40 flex items-center justify-center shrink-0">
+          <span class="w-3 h-3 rounded-full bg-haven-lamp breath-orb"></span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-editorial text-lg sm:text-xl font-semibold tracking-wide text-haven-lamp truncate">
+              BOAT — Scene 284
+            </span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.22em] px-2.5 py-0.5 rounded-full bg-haven-reed/15 border border-haven-reed/35 text-haven-reed font-medium">
+              Sleep Haven &amp; Mindful Reset
+            </span>
+          </div>
+          <p class="text-xs text-haven-moon/65 truncate">
+            A Quiet Wooden Boat Drifting at Dusk &amp; Night • Interactive Film Reel &amp; Ambient Sanctuary
+          </p>
+        </div>
+      </div>
+
+      <!-- Perspective / Cut Switcher Tabs -->
+      <nav aria-label="Script Perspectives" class="flex items-center gap-1 p-1 rounded-xl bg-haven-water/90 border border-haven-lamp/20 overflow-x-auto max-w-full">
+        <button data-cut="all" class="cut-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-haven-lamp text-haven-deep transition whitespace-nowrap">
+          Full Script + Cuts
+        </button>
+        <button data-cut="script" class="cut-tab px-3 py-1.5 rounded-lg text-xs font-medium text-haven-moon/80 hover:text-haven-lamp transition whitespace-nowrap">
+          Screenplay
+        </button>
+        <button data-cut="director" class="cut-tab px-3 py-1.5 rounded-lg text-xs font-medium text-haven-moon/80 hover:text-haven-lamp transition whitespace-nowrap">
+          Director's Cut
+        </button>
+        <button data-cut="cameraman" class="cut-tab px-3 py-1.5 rounded-lg text-xs font-medium text-haven-moon/80 hover:text-haven-lamp transition whitespace-nowrap">
+          Cameraman Cut
+        </button>
+        <button data-cut="environmental" class="cut-tab px-3 py-1.5 rounded-lg text-xs font-medium text-haven-moon/80 hover:text-haven-lamp transition whitespace-nowrap">
+          Environmental Proposal
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Top Grid: Animated Slide-as-Movie Canvas + Synchronized Cut & Script Deck -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (7 cols): Live Animated Water / Lantern / Mist Movie Canvas & Slide Controls -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden border border-haven-lamp/25 bg-haven-water shadow-2xl">
+          <!-- Responsive HTML5 Canvas for Animated Dusk-to-Night Boat & Ripples -->
+          <div class="relative w-full h-[310px] sm:h-[400px] md:h-[430px]">
+            <canvas id="scene-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Top-Left Film Counter & Time-of-Night Tag -->
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+              <span id="reel-badge" class="px-3 py-1 rounded-full bg-haven-deep/75 backdrop-blur-sm border border-haven-lamp/30 font-script text-[11px] text-haven-lamp tracking-wider">
+                REEL 01 / 06 • SCENE 284
+              </span>
+              <span id="atmosphere-tag" class="px-3 py-1 rounded-full bg-haven-deep/75 backdrop-blur-sm border border-white/10 text-[11px] text-haven-moon/85">
+                Twilight Amber • Still Current
+              </span>
+            </div>
+
+            <!-- Bottom Overlay Caption & Breath Cue on Canvas -->
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-haven-deep via-haven-deep/80 to-transparent pt-10 pb-4 px-4 sm:px-6 pointer-events-none">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <h2 id="slide-visual-title" class="font-editorial text-xl sm:text-2xl font-semibold text-haven-lamp">
+                    I. The Drift Beyond Noise
+                  </h2>
+                  <p id="slide-visual-sub" class="text-xs sm:text-sm text-haven-moon/80 italic">
+                    A hand-planed wooden boat glides without oars across dark glass water.
+                  </p>
+                </div>
+                <div id="breath-cue-pill" class="self-start sm:self-auto px-3 py-1 rounded-full bg-haven-reed/20 border border-haven-reed/40 text-haven-reed text-[11px] font-medium whitespace-nowrap">
+                  Breathe In 4s • Hold 4s • Release 6s
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide Reel Transport & Progress Bar -->
+          <div class="bg-haven-deep/90 border-t border-haven-lamp/15 px-4 py-3.5 space-y-3">
+            <!-- Clickable Slide Progress Segments -->
+            <div id="slide-progress-segments" class="grid grid-cols-6 gap-1.5" role="tablist" aria-label="Movie Slides">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="prev-slide-btn" aria-label="Previous Slide" class="px-3 py-2 rounded-xl border border-haven-lamp/25 bg-white/5 hover:bg-haven-lamp/15 text-xs font-medium transition disabled:opacity-35">
+                  ← Prev
+                </button>
+
+                <button id="auto-play-btn" class="px-4 py-2 rounded-xl bg-haven-lamp text-haven-deep hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 transition shadow-md shadow-haven-lamp/15">
+                  <span id="play-icon">▶</span>
+                  <span id="play-label">Play Movie Reel</span>
+                </button>
+
+                <button id="next-slide-btn" aria-label="Next Slide" class="px-3 py-2 rounded-xl border border-haven-lamp/25 bg-white/5 hover:bg-haven-lamp/15 text-xs font-medium transition disabled:opacity-35">
+                  Next →
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-haven-moon/70">
+                <span>Pace:</span>
+                <select id="reel-pace-select" aria-label="Slide Auto-Advance Pace" class="rounded-lg bg-haven-water border border-haven-lamp/25 px-2.5 py-1 text-xs text-haven-lamp focus:outline-none">
+                  <option value="12000" selected>Meditative (12s)</option>
+                  <option value="8000">Slow Drift (8s)</option>
+                  <option value="18000">Sleep Haven (18s)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guided Sleep Haven Mindful Reset Card -->
+        <section class="rounded-2xl border border-haven-reed/30 bg-gradient-to-br from-haven-water via-haven-mist/50 to-haven-deep p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-haven-reed breath-orb"></span>
+              <h3 class="font-editorial text-lg sm:text-xl font-semibold text-haven-reed">
+                Sleep Haven • Mindful Nervous-System Reset
+              </h3>
+            </div>
+            <button id="guided-breath-toggle" class="px-3.5 py-1.5 rounded-xl border border-haven-reed/45 bg-haven-reed/15 hover:bg-haven-reed/25 text-haven-reed text-xs font-medium transition">
+              Start Guided Breath Pacer
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-haven-moon/80 leading-relaxed">
+            Scene 284 is written as an acoustic and visual sanctuary: no rushing plot, no harsh cuts. Let the hull sway with your breath—releasing urgency, letting thoughts pass like mist over river reeds, and returning to a quiet, unhurried human self.
+          </p>
+
+          <!-- Interactive Breath Pacer Bar -->
+          <div id="breath-pacer-panel" class="rounded-xl bg-haven-deep/75 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="breath-phase-label" class="font-script text-xs uppercase tracking-widest text-haven-lamp">
+                Ready for Mindful Reset
+              </div>
+              <p id="breath-instruction-text" class="text-xs text-haven-moon/75">
+                Inhale softly through the nose as the lantern warms; exhale slowly as water ripples widen.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div id="breath-countdown" class="font-script text-2xl font-bold text-haven-reed w-12 text-center">
+                4s
+              </div>
+              <div class="w-28 h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div id="breath-meter-fill" class="h-full bg-gradient-to-r from-haven-reed to-haven-lamp w-1/4 transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right Column (5 cols): Synchronized Screenplay, Director's Cut, Cameraman Cut & Environmental Proposal -->
+      <section class="lg:col-span-5 rounded-2xl border border-haven-lamp/25 bg-haven-water/90 shadow-2xl overflow-hidden flex flex-col">
+        <div class="px-5 py-4 border-b border-haven-lamp/15 bg-haven-deep/50 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-script text-[11px] uppercase tracking-[0.2em] text-haven-lamp">
+              Scene 284 • Script &amp; Production Cuts
+            </div>
+            <h3 id="panel-slide-heading" class="font-editorial text-xl font-semibold text-haven-moon mt-0.5">
+              Slide 1: Twilight &amp; Stillness
+            </h3>
+          </div>
+          <span id="active-cut-pill" class="px-2.5 py-1 rounded-lg bg-haven-lamp/15 border border-haven-lamp/30 text-[11px] text-haven-lamp font-medium">
+            All Perspectives
+          </span>
+        </div>
+
+        <div id="cut-content-scroll" class="p-5 sm:p-6 space-y-5 max-h-[640px] overflow-y-auto slide-enter">
+          <!-- Populated dynamically via JS based on current slide & selected cut -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Built-In Relaxing Background Music & Soundscape Synthesizer Console -->
+    <section aria-label="Ambient Soundscape & Sleep Haven Audio" class="rounded-2xl border border-haven-lamp/25 bg-haven-water/95 p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-haven-lamp/15">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-haven-lamp text-base">♫</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-haven-lamp">
+              Sleep Haven Ambient Soundscape
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-haven-moon/70 mt-0.5">
+            Procedural Web Audio synthesis—warm harmonic pads, gentle river water wash, breeze, and sparse pentatonic chimes. Zero external audio files.
+          </p>
+        </div>
+
+        <!-- Master Play / Stop & Mute Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="audio-toggle-btn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-haven-amber to-haven-lamp text-haven-deep font-semibold text-xs sm:text-sm flex items-center gap-2 hover:brightness-110 transition shadow-md shadow-haven-lamp/15">
+            <span id="audio-btn-icon">▶</span>
+            <span id="audio-btn-text">Start Relaxing Music</span>
+          </button>
+
+          <button id="audio-mute-btn" aria-label="Mute or Unmute Soundscape" class="px-3.5 py-2.5 rounded-xl border border-haven-lamp/30 bg-white/5 hover:bg-haven-lamp/15 text-xs font-medium text-haven-moon transition">
+            🔊 Sound On
+          </button>
+        </div>
+      </div>
+
+      <!-- Sound Layers, Master Volume & Sleep Haven Fade Timer -->
+      <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-center">
+        <!-- Master Volume -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="master-volume-slider" class="text-haven-moon/80 font-medium">Master Volume</label>
+            <span id="master-volume-val" class="font-script text-haven-lamp">55%</span>
+          </div>
+          <input id="master-volume-slider" type="range" min="0" max="100" value="55" class="haven-slider w-full" />
+        </div>
+
+        <!-- Harmonic Pad Toggle -->
+        <button data-layer="pad" class="sound-layer-btn px-3.5 py-2.5 rounded-xl border border-haven-lamp/40 bg-haven-lamp/15 text-haven-lamp text-xs font-medium flex items-center justify-between transition">
+          <span>Warm Pad Chords</span>
+          <span class="layer-state font-script text-[10px] uppercase">ON</span>
+        </button>
+
+        <!-- Water & Breeze Wash Toggle -->
+        <button data-layer="water" class="sound-layer-btn px-3.5 py-2.5 rounded-xl border border-haven-reed/45 bg-haven-reed/15 text-haven-reed text-xs font-medium flex items-center justify-between transition">
+          <span>River &amp; Breeze</span>
+          <span class="layer-state font-script text-[10px] uppercase">ON</span>
+        </button>
+
+        <!-- Night Chimes Toggle -->
+        <button data-layer="chime" class="sound-layer-btn px-3.5 py-2.5 rounded-xl border border-haven-lamp/40 bg-haven-lamp/15 text-haven-lamp text-xs font-medium flex items-center justify-between transition">
+          <span>Soft Night Chimes</span>
+          <span class="layer-state font-script text-[10px] uppercase">ON</span>
+        </button>
+
+        <!-- Sleep Haven Auto-Fade Timer -->
+        <div class="space-y-1">
+          <label for="sleep-timer-select" class="block text-[11px] text-haven-moon/75 font-medium">
+            Sleep Haven Fade Timer
+          </label>
+          <div class="flex items-center gap-2">
+            <select id="sleep-timer-select" class="flex-1 rounded-xl bg-haven-deep border border-haven-lamp/30 px-2.5 py-2 text-xs text-haven-lamp focus:outline-none">
+              <option value="0" selected>Timer: Off</option>
+              <option value="5">Fade in 5 min</option>
+              <option value="10">Fade in 10 min</option>
+              <option value="20">Fade in 20 min</option>
+            </select>
+            <span id="sleep-timer-countdown" class="font-script text-xs text-haven-reed whitespace-nowrap"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Unabridged Scene 284 Master Document Reference -->
+    <section class="rounded-2xl border border-white/10 bg-haven-water/50 p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-script text-[11px] uppercase tracking-[0.2em] text-haven-lamp/80">Complete Scene Reference</span>
+          <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-haven-moon">
+            Scene 284 — Production Bible &amp; Environmental Manifesto
+          </h3>
+        </div>
+        <span class="text-xs text-haven-moon/60 font-script">Keyboard: ← / → Slides • Space Play/Pause</span>
+      </div>
+      <p class="text-xs sm:text-sm text-haven-moon/75 leading-relaxed max-w-4xl">
+        In <strong>Scene 284 ("BOAT: SLEEP HAVEN")</strong>, the protagonist steps out of restless ambition and city noise onto a quiet wooden boat drifting at twilight into deep night. Every element—the cedar plank creak, cool river vapor, warm oil lantern glow, low-angle lens framing, and slow 4-4-6 breathing cadence—serves a single restorative purpose: helping the viewer and character reset their mind and return as a calm, free, mindful human.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-haven-lamp/15 py-6 px-4 text-center text-xs text-haven-moon/55">
+    BOAT — Scene 284: Sleep Haven &amp; The Mindful Reset • Interactive Screenplay &amp; Meditative Slide Player
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. SCENE 284 DATA: 6 MEDITATIVE REEL SLIDES WITH SCRIPT & THREE CUTS
+    // =========================================================================
+    const SCENE_284_SLIDES = [
+      {
+        reel: "REEL 01 / 06 • SCENE 284",
+        atmosphere: "Twilight Amber • Still Current",
+        visualTitle: "I. The Drift Beyond Noise",
+        visualSub: "A hand-planed wooden boat glides without oars across dark glass water.",
+        breathCue: "Breathe In 4s • Hold 4s • Release 6s",
+        panelHeading: "Slide 1: Twilight & Stillness",
+        skyTop: "#0b1626",
+        skyMid: "#1b2e44",
+        skyHorizon: "#5c4329",
+        waterDeep: "#071019",
+        waterLight: "#162b3d",
+        lanternGlow: 0.78,
+        starCount: 28,
+        mistDensity: 0.25,
+        scriptLines: [
+          { type: "slug", text: "EXT. CALM RIVER / WOODEN BOAT - TWILIGHT (SCENE 284)" },
+          { type: "action", text: "The last copper ribbon of sunset dissolves behind distant tree lines. A worn teak-and-cedar wooden boat drifts effortlessly on a wide, unhurried river. No motor. No oars splashing." },
+          { type: "action", text: "ARAVIND (30s), eyes softened from years of strain, sits back against the warm wooden gunwale, letting his shoulders drop an inch—then another." },
+          { type: "dialogue", character: "ARAVIND", parenthetical: "(softly, to the quiet air)", line: "No clock ticking here. Just the water carrying what I don’t need to hold." }
+        ],
+        directorCut: "Open Scene 284 with a 12-second unbroken hold before a single word is spoken. Let the audience feel the transition from external momentum to internal stillness. Pacing must resist modern urgency—every pause is a breath.",
+        cameramanCut: "35mm anamorphic lens at T2.0. Low tripod rig mounted just above the waterline so the boat’s bow sits in the lower third while the horizon and inverted reflections occupy two-thirds of the frame. Natural twilight ambient exposure—zero artificial key light.",
+        environmentalProposal: "Treat the river as a living breathing organism rather than a backdrop. Capture real evening surface tension, unedited water lap against seasoned timber, and the natural hush when daytime birds settle into bankside reeds."
+      },
+      {
+        reel: "REEL 02 / 06 • SCENE 284",
+        atmosphere: "Warm Lantern Glow • First Stars",
+        visualTitle: "II. The Warmth of a Single Flame",
+        visualSub: "A brass boat lantern flickers gently, painting liquid gold across dark ripples.",
+        breathCue: "Inhale Softly (4s) • Soften Jaw & Brow",
+        panelHeading: "Slide 2: The Single Lantern",
+        skyTop: "#08101c",
+        skyMid: "#132336",
+        skyHorizon: "#3a3228",
+        waterDeep: "#060d14",
+        waterLight: "#1c2d3b",
+        lanternGlow: 1.0,
+        starCount: 55,
+        mistDensity: 0.35,
+        scriptLines: [
+          { type: "slug", text: "INT. / EXT. WOODEN BOAT - DUSK INTO NIGHT" },
+          { type: "action", text: "A single brass lantern hangs from a curved wooden post at the stern. Its small flame breathes with a tiny draft, sending long, shivering threads of amber light across the water." },
+          { type: "action", text: "Aravind watches the reflection stretch and mend itself again and again." },
+          { type: "dialogue", character: "ARAVIND", parenthetical: "(unhurried)", line: "A single small light is enough when you stop trying to illuminate the whole dark." }
+        ],
+        directorCut: "Use the lantern flame as an emotional metronome. Whenever Aravind’s voice enters, lower background score harmonics slightly so his spoken line feels intimate—like a thought heard beside a pillow.",
+        cameramanCut: "50mm prime lens with a 1/8 black promist filter to give the lantern and early stars a gentle halation. Slow lateral drift matching the boat’s natural yaw; let ripples break the golden reflection cleanly without harsh clipping.",
+        environmentalProposal: "Highlight clean, low-impact illumination: warm oil/beeswax flame that preserves night-sky visibility and protects nocturnal river insects and shore life along the banks."
+      },
+      {
+        reel: "REEL 03 / 06 • SCENE 284",
+        atmosphere: "Low Silver Mist • Reed Whisper",
+        visualTitle: "III. Mist Over Reeds & Memory",
+        visualSub: "Pale river mist drifts across the surface, softening sharp edges into quietude.",
+        breathCue: "Hold Gently (4s) • Unclench Hands",
+        panelHeading: "Slide 3: The Mist & The Unburdening",
+        skyTop: "#070d17",
+        skyMid: "#112030",
+        skyHorizon: "#233545",
+        waterDeep: "#060c12",
+        waterLight: "#182c3a",
+        lanternGlow: 0.85,
+        starCount: 75,
+        mistDensity: 0.72,
+        scriptLines: [
+          { type: "slug", text: "EXT. RIVER CHANNEL - NIGHT" },
+          { type: "action", text: "Cool mist rises off warmer water, curling like slow smoke over wild river reeds. Distant shapes of the shoreline blur into soft charcoal silhouettes." },
+          { type: "action", text: "Aravind rests one palm flat against the cool wooden bench. He notices his breathing—slowing to match the gentle rise and fall of the hull." },
+          { type: "dialogue", character: "ARAVIND", parenthetical: "(whispered)", line: "Let the questions drift into the mist. Tonight isn’t for solving. Tonight is for resting." }
+        ],
+        directorCut: "This is the emotional turning point into Sleep Haven. Slow the cut rhythm; allow mist to linger across the lens plane so tension dissolves visually before dialogue even finishes.",
+        cameramanCut: "85mm portrait/telephoto breath for tight close-ups on Aravind’s relaxed hand and steady breathing, paired with wide mist-shrouded master shots. Subtle micro-dolly push-in (2% over 15 seconds) that feels like floating closer in a dream.",
+        environmentalProposal: "Natural river fog acts as an ecological purifier and temperature buffer across wetlands. Keep sound design rich with authentic reed rustle, water condensation, and night-air coolness."
+      },
+      {
+        reel: "REEL 04 / 06 • SCENE 284",
+        atmosphere: "Deep Indigo Night • Starlight",
+        visualTitle: "IV. Sleep Haven — The Quiet Harbor",
+        visualSub: "Beneath a wide canopy of stars, the boat becomes a floating sanctuary of sleep.",
+        breathCue: "Long Exhale (6s) • Drop Shoulders Down",
+        panelHeading: "Slide 4: Entering Sleep Haven",
+        skyTop: "#050911",
+        skyMid: "#0c1726",
+        skyHorizon: "#162638",
+        waterDeep: "#04080e",
+        waterLight: "#122230",
+        lanternGlow: 0.65,
+        starCount: 120,
+        mistDensity: 0.5,
+        scriptLines: [
+          { type: "slug", text: "EXT. WOODEN BOAT - DEEP NIGHT (SLEEP HAVEN)" },
+          { type: "action", text: "Stars open across deep indigo sky. Aravind reclines on a woven reed mat inside the boat, a light cotton shawl across his chest. His eyelids grow heavy, peaceful, unguarded." },
+          { type: "action", text: "The boat’s gentle pitch mirrors the rhythm of slow, restorative sleep." },
+          { type: "dialogue", character: "VOICE OF THE RIVER (V.O.)", parenthetical: "(soft, resonant, unhurried)", line: "Rest now, free human. Nothing is demanded of you in this quiet harbor." }
+        ],
+        directorCut: "Invite the viewer directly into Sleep Haven. The V.O. should sound warm and grounding—never dramatic or theatrical—guiding tired eyes and a racing mind toward genuine rest.",
+        cameramanCut: "Ultra-clean high-sensitivity night exposure with minimal grain, framing Aravind’s peaceful profile in soft shadow while stars twinkle silently above the mast line.",
+        environmentalProposal: "Dark-sky preservation is essential to human circadian health and wildlife navigation. Show how an unpolluted night sky restores awe, humility, and deep biological calm."
+      },
+      {
+        reel: "REEL 05 / 06 • SCENE 284",
+        atmosphere: "Clear Midnight • Mindful Clarity",
+        visualTitle: "V. Resetting as a Free, Mindful Human",
+        visualSub: "Free of compulsion and noise, awareness becomes clear, spacious, and whole.",
+        breathCue: "Breathe In (4s) • Notice Stillness • Exhale (6s)",
+        panelHeading: "Slide 5: The Mindful Reset",
+        skyTop: "#060b14",
+        skyMid: "#0f1d2e",
+        skyHorizon: "#1c3147",
+        waterDeep: "#050a10",
+        waterLight: "#16293a",
+        lanternGlow: 0.72,
+        starCount: 105,
+        mistDensity: 0.4,
+        scriptLines: [
+          { type: "slug", text: "EXT. WOODEN BOAT - LATE NIGHT" },
+          { type: "action", text: "A clear, unhurried stillness fills the boat. Aravind wakes briefly—not with a start, but with quiet clarity. He looks at his hands, steady and calm, no longer gripped by fear or haste." },
+          { type: "dialogue", character: "ARAVIND", parenthetical: "(calm, awake within himself)", line: "I don’t need a louder life to be alive. Being present here—free, quiet, whole—is enough." }
+        ],
+        directorCut: "Show the difference between exhaustion and mindful renewal. A mindful human isn’t numb—they are awake, gentle, and free from inner compulsion.",
+        cameramanCut: "Balanced medium-wide composition holding Aravind, the lantern, and the wide starlit reflection in equilibrium—visualizing inner balance and unforced freedom.",
+        environmentalProposal: "Emphasize coexistence: the wooden boat leaves no fuel slick, no discarded waste, and no scar on the shoreline—a model of gentle human presence on Earth."
+      },
+      {
+        reel: "REEL 06 / 06 • SCENE 284",
+        atmosphere: "Pre-Dawn Silver • Peaceful Dawn",
+        visualTitle: "VI. Ready for a Gentle Morning",
+        visualSub: "Silver-blue twilight gathers on the horizon as the boat drifts onward in peace.",
+        breathCue: "Gentle Inhale (4s) • Slow Exhale (6s) • Rest",
+        panelHeading: "Slide 6: Into Restful Dawn",
+        skyTop: "#0a1422",
+        skyMid: "#192d42",
+        skyHorizon: "#384e63",
+        waterDeep: "#071018",
+        waterLight: "#1d3447",
+        lanternGlow: 0.55,
+        starCount: 45,
+        mistDensity: 0.55,
+        scriptLines: [
+          { type: "slug", text: "EXT. RIVER / WOODEN BOAT - PRE-DAWN (END OF SCENE 284)" },
+          { type: "action", text: "A cool silver-blue light touches the eastern horizon. The wooden boat continues its unhurried drift along the calm water, carrying a rested, mindful soul toward a new day." },
+          { type: "dialogue", character: "VOICE OF THE RIVER (V.O.)", line: "Sleep well. Wake free. The water is always here to remind you how to breathe." },
+          { type: "action", text: "SLOW FADE TO PEACEFUL NIGHT STILLNESS." }
+        ],
+        directorCut: "End Scene 284 on a lingering, unhurried dissolve so viewers can either drift into sleep or carry the calm cadence back into their day.",
+        cameramanCut: "Slow pull-back from the boat as silver-blue dawn light meets the water’s edge, holding the final frame for several quiet beats before fading.",
+        environmentalProposal: "Morning mist lifts gently off the river, returning moisture to the air and bankside foliage as the watershed begins another quiet cycle of renewal."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    let currentSlideIdx = 0;
+    let activeCut = "all";
+    let isAutoPlayingReel = false;
+    let reelTimerId = null;
+    let reelIntervalMs = 12000;
+
+    // Breath pacer state (4s inhale, 4s hold, 6s exhale = 14s cycle)
+    let isBreathPacerRunning = false;
+    let breathIntervalId = null;
+    let breathStep = 0;
+    const BREATH_PHASES = [
+      { label: "Inhale Gently", seconds: 4, text: "Breathe in calm air through your nose as the boat rises gently.", fill: "55%" },
+      { label: "Hold Softly", seconds: 4, text: "Rest in quiet stillness without forcing or holding tension.", fill: "78%" },
+      { label: "Exhale Slowly", seconds: 6, text: "Release every weight into the water; let your mind soften.", fill: "100%" }
+    ];
+    let breathPhaseIdx = 0;
+    let breathSecRemaining = BREATH_PHASES[0].seconds;
+
+    // =========================================================================
+    // 3. WEB AUDIO API RELAXING AMBIENT SOUNDSCAPE SYNTHESIZER
+    // =========================================================================
+    class SleepHavenSoundscape {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.padGain = null;
+        this.waterGain = null;
+        this.chimeGain = null;
+        this.isRunning = false;
+        this.isMuted = false;
+        this.masterVolume = 0.55;
+        this.layers = { pad: true, water: true, chime: true };
+        this.chimeInterval = null;
+        this.chordInterval = null;
+        this.padOscs = [];
+        this.padFilter = null;
+      }
+
+      initContext() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.isMuted ? 0 : this.masterVolume * 0.45;
+        this.masterGain.connect(this.ctx.destination);
+
+        // 1. Warm Harmonic Pad Chain
+        this.padGain = this.ctx.createGain();
+        this.padGain.gain.value = this.layers.pad ? 0.55 : 0;
+
+        this.padFilter = this.ctx.createBiquadFilter();
+        this.padFilter.type = "lowpass";
+        this.padFilter.frequency.value = 520;
+        this.padFilter.Q.value = 0.7;
+
+        // Slow LFO modulating pad filter cutoff for gentle breathing movement
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.value = 0.08; // ~12.5s slow wave
+        lfoGain.gain.value = 180;
+        lfo.connect(lfoGain);
+        lfoGain.connect(this.padFilter.frequency);
+        lfo.start();
+
+        this.padFilter.connect(this.padGain);
+        this.padGain.connect(this.masterGain);
+
+        // 2. River Water & Soft Breeze (Filtered Pink Noise)
+        this.waterGain = this.ctx.createGain();
+        this.waterGain.gain.value = this.layers.water ? 0.28 : 0;
+
+        const bufferSize = this.ctx.sampleRate * 4;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+
+        const whiteNoise = this.ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const waterFilter = this.ctx.createBiquadFilter();
+        waterFilter.type = "bandpass";
+        waterFilter.frequency.value = 340;
+        waterFilter.Q.value = 0.45;
+
+        // Gentle wave swell LFO on river wash
+        const waveLfo = this.ctx.createOscillator();
+        const waveLfoGain = this.ctx.createGain();
+        waveLfo.frequency.value = 0.11;
+        waveLfoGain.gain.value = 0.08;
+        waveLfo.connect(waveLfoGain);
+        waveLfoGain.connect(this.waterGain.gain);
+        waveLfo.start();
+
+        whiteNoise.connect(waterFilter);
+        waterFilter.connect(this.waterGain);
+        this.waterGain.connect(this.masterGain);
+        whiteNoise.start();
+
+        // 3. Soft Night Chimes Bus
+        this.chimeGain = this.ctx.createGain();
+        this.chimeGain.gain.value = this.layers.chime ? 0.32 : 0;
+        this.chimeGain.connect(this.masterGain);
+      }
+
+      playChord(freqs) {
+        if (!this.ctx || !this.isRunning) return;
+        const now = this.ctx.currentTime;
+
+        // Fade out previous chord voices smoothly
+        this.padOscs.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setTargetAtTime(0.0001, now, 1.4);
+            osc.stop(now + 4.5);
+          } catch (e) {}
+        });
+        this.padOscs = [];
+
+        freqs.forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          const vGain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          vGain.gain.setValueAtTime(0.0001, now);
+          vGain.gain.linearRampToValueAtTime(0.16, now + 2.5);
+
+          osc.connect(vGain);
+          vGain.connect(this.padFilter);
+          osc.start(now);
+
+          this.padOscs.push({ osc, gain: vGain });
+        });
+      }
+
+      triggerSoftChime() {
+        if (!this.ctx || !this.isRunning || !this.layers.chime) return;
+        // D major / B minor serene pentatonic frequencies (Hz)
+        const notes = [293.66, 329.63, 369.99, 440.0, 587.33, 659.25];
+        const freq = notes[Math.floor(Math.random() * notes.length)];
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.18, now + 0.08);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+        osc.connect(env);
+        env.connect(this.chimeGain);
+
+        osc.start(now);
+        osc.stop(now + 4.4);
+      }
+
+      async start() {
+        this.initContext();
+        if (this.ctx.state === "suspended") {
+          await this.ctx.resume();
+        }
+        this.isRunning = true;
+        this.applyMasterGain();
+
+        // Peaceful drifting chord progression (Dmaj7 -> Bm7 -> Gmaj7 -> A6sus4)
+        const chords = [
+          [146.83, 220.0, 277.18, 369.99],
+          [123.47, 185.0, 220.0, 293.66],
+          [196.0, 246.94, 293.66, 369.99],
+          [110.0, 164.81, 220.0, 293.66]
+        ];
+        let chordIdx = 0;
+        this.playChord(chords[chordIdx]);
+
+        this.chordInterval = setInterval(() => {
+          chordIdx = (chordIdx + 1) % chords.length;
+          this.playChord(chords[chordIdx]);
+        }, 9000);
+
+        this.triggerSoftChime();
+        this.chimeInterval = setInterval(() => {
+          if (Math.random() > 0.25) {
+            this.triggerSoftChime();
+          }
+        }, 5500);
+      }
+
+      stop() {
+        this.isRunning = false;
+        clearInterval(this.chordInterval);
+        clearInterval(this.chimeInterval);
+        if (this.ctx) {
+          const now = this.ctx.currentTime;
+          this.padOscs.forEach(({ osc, gain }) => {
+            try {
+              gain.gain.setTargetAtTime(0.0001, now, 0.4);
+              osc.stop(now + 1.2);
+            } catch (e) {}
+          });
+          this.padOscs = [];
+        }
+      }
+
+      applyMasterGain(multiplier = 1) {
+        if (!this.ctx || !this.masterGain) return;
+        const target = this.isMuted ? 0 : this.masterVolume * 0.45 * multiplier;
+        this.masterGain.gain.setTargetAtTime(Math.max(0, target), this.ctx.currentTime, 0.25);
+      }
+
+      setVolume(pct) {
+        this.masterVolume = pct / 100;
+        this.applyMasterGain(fadeMultiplier);
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        this.applyMasterGain(fadeMultiplier);
+        return this.isMuted;
+      }
+
+      toggleLayer(layerName) {
+        this.layers[layerName] = !this.layers[layerName];
+        if (this.ctx) {
+          const now = this.ctx.currentTime;
+          if (layerName === "pad" && this.padGain) {
+            this.padGain.gain.setTargetAtTime(this.layers.pad ? 0.55 : 0, now, 0.35);
+          } else if (layerName === "water" && this.waterGain) {
+            this.waterGain.gain.setTargetAtTime(this.layers.water ? 0.28 : 0, now, 0.35);
+          } else if (layerName === "chime" && this.chimeGain) {
+            this.chimeGain.gain.setTargetAtTime(this.layers.chime ? 0.32 : 0, now, 0.35);
+          }
+        }
+        return this.layers[layerName];
+      }
+    }
+
+    const soundscape = new SleepHavenSoundscape();
+
+    // Sleep Haven Fade Timer State
+    let sleepTimerInterval = null;
+    let sleepSecondsRemaining = 0;
+    let sleepTotalSeconds = 0;
+    let fadeMultiplier = 1;
+
+    function updateSleepTimer(minutes) {
+      clearInterval(sleepTimerInterval);
+      fadeMultiplier = 1;
+      const countdownEl = document.getElementById("sleep-timer-countdown");
+
+      if (!minutes || minutes <= 0) {
+        countdownEl.textContent = "";
+        soundscape.applyMasterGain(1);
+        return;
+      }
+
+      sleepTotalSeconds = minutes * 60;
+      sleepSecondsRemaining = sleepTotalSeconds;
+
+      const tick = () => {
+        const mins = Math.floor(sleepSecondsRemaining / 60);
+        const secs = sleepSecondsRemaining % 60;
+        countdownEl.textContent = `${mins}:${String(secs).padStart(2, "0")}`;
+
+        // Smoothly fade volume during the final 60 seconds (or full duration)
+        fadeMultiplier = Math.max(0, sleepSecondsRemaining / sleepTotalSeconds);
+        soundscape.applyMasterGain(fadeMultiplier);
+
+        if (sleepSecondsRemaining <= 0) {
+          clearInterval(sleepTimerInterval);
+          countdownEl.textContent = "Asleep";
+          soundscape.stop();
+          syncAudioUI(false);
+          return;
+        }
+        sleepSecondsRemaining--;
+      };
+
+      tick();
+      sleepTimerInterval = setInterval(tick, 1000);
+    }
+
+    // =========================================================================
+    // 4. RESPONSIVE CANVAS ANIMATION (RIPPLING WATER, LANTERN GLOW & BOAT)
+    // =========================================================================
+    const canvas = document.getElementById("scene-canvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function initStars(count) {
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random() * 0.52,
+          r: Math.random() * 1.4 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.008 + Math.random() * 0.015
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    initStars(SCENE_284_SLIDES[0].starCount);
+
+    let animTime = 0;
+
+    function drawSceneFrame() {
+      animTime += 0.016;
+      const slide = SCENE_284_SLIDES[currentSlideIdx];
+      const w = canvas.clientWidth || 700;
+      const h = canvas.clientHeight || 400;
+      const horizonY = h * 0.58;
+
+      // Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, slide.skyTop);
+      skyGrad.addColorStop(0.6, slide.skyMid);
+      skyGrad.addColorStop(1, slide.skyHorizon);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY);
+
+      // Twinkling Stars
+      stars.forEach(st => {
+        st.phase += st.speed;
+        const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(st.phase));
+        ctx.fillStyle = `rgba(220, 232, 242, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Distant Quiet Tree Line Silhouette
+      ctx.fillStyle = "rgba(8, 15, 24, 0.78)";
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= w; x += 28) {
+        const treeH = 10 + Math.sin(x * 0.015 + 1.2) * 7 + Math.cos(x * 0.04) * 4;
+        ctx.lineTo(x, horizonY - treeH);
+      }
+      ctx.lineTo(w, horizonY);
+      ctx.closePath();
+      ctx.fill();
+
+      // River Water Base Gradient
+      const waterGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      waterGrad.addColorStop(0, slide.waterLight);
+      waterGrad.addColorStop(1, slide.waterDeep);
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      // Boat Gentle Sway & Drift Position
+      const boatX = w * 0.5 + Math.sin(animTime * 0.35) * (w * 0.04);
+      const boatY = horizonY + h * 0.14 + Math.sin(animTime * 1.1) * 3.5;
+      const tilt = Math.sin(animTime * 0.9) * 0.025;
+
+      // Golden Lantern Reflection Shimmer on Water
+      const shimmerCount = 18;
+      for (let i = 0; i < shimmerCount; i++) {
+        const t = i / shimmerCount;
+        const ry = boatY + 12 + t * (h - boatY - 16);
+        const waveOffset = Math.sin(animTime * 2.2 + i * 0.8) * (8 + t * 18);
+        const stripW = (18 + t * 42) * slide.lanternGlow;
+        const alpha = (1 - t * 0.85) * 0.35 * slide.lanternGlow;
+        ctx.fillStyle = `rgba(234, 182, 100, ${alpha.toFixed(3)})`;
+        ctx.fillRect(boatX + waveOffset - stripW / 2, ry, stripW, 2.2);
+      }
+
+      // Expanding Calm Water Ripples Around Hull
+      for (let r = 0; r < 4; r++) {
+        const progress = ((animTime * 0.28 + r * 0.25) % 1);
+        const rx = 55 + progress * 135;
+        const ry = 10 + progress * 26;
+        const alpha = (1 - progress) * 0.26;
+        ctx.strokeStyle = `rgba(109, 163, 141, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(boatX, boatY + 8, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw Wooden Boat & Warm Lantern
+      ctx.save();
+      ctx.translate(boatX, boatY);
+      ctx.rotate(tilt);
+
+      // Soft Lantern Halo
+      const glowRadius = 68 * slide.lanternGlow;
+      const halo = ctx.createRadialGradient(22, -26, 2, 22, -26, glowRadius);
+      halo.addColorStop(0, `rgba(245, 200, 115, ${(0.55 * slide.lanternGlow).toFixed(2)})`);
+      halo.addColorStop(0.5, `rgba(212, 150, 58, ${(0.18 * slide.lanternGlow).toFixed(2)})`);
+      halo.addColorStop(1, "rgba(212, 150, 58, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(22, -26, glowRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lantern Post & Hanging Brass Lantern
+      ctx.strokeStyle = "#2b1d12";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(22, -34);
+      ctx.lineTo(14, -34);
+      ctx.stroke();
+
+      ctx.fillStyle = "#eab664";
+      ctx.beginPath();
+      ctx.roundRect(10, -31, 8, 10, 2);
+      ctx.fill();
+
+      // Relaxed Seated Figure Silhouette in Boat
+      ctx.fillStyle = "#09111a";
+      ctx.beginPath();
+      ctx.arc(-10, -16, 6, 0, Math.PI * 2); // head
+      ctx.moveTo(-18, 0);
+      ctx.quadraticCurveTo(-12, -12, -4, -10);
+      ctx.lineTo(4, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Wooden Boat Hull
+      ctx.fillStyle = "#3a2516";
+      ctx.strokeStyle = "#eab664";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(-58, -4);
+      ctx.quadraticCurveTo(0, 15, 62, -6);
+      ctx.quadraticCurveTo(0, 4, -58, -4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Soft Drifting River Mist Layers
+      const mistAlpha = slide.mistDensity * 0.22;
+      const mistShift = Math.sin(animTime * 0.22) * 35;
+      const mistGrad = ctx.createLinearGradient(0, horizonY - 12, 0, horizonY + 55);
+      mistGrad.addColorStop(0, "rgba(180, 205, 220, 0)");
+      mistGrad.addColorStop(0.5, `rgba(180, 205, 220, ${mistAlpha.toFixed(3)})`);
+      mistGrad.addColorStop(1, "rgba(180, 205, 220, 0)");
+      ctx.fillStyle = mistGrad;
+      ctx.fillRect(mistShift - 40, horizonY - 12, w + 80, 68);
+
+      requestAnimationFrame(drawSceneFrame);
+    }
+
+    drawSceneFrame();
+
+    // =========================================================================
+    // 5. SLIDE & PERSPECTIVE RENDERING LOGIC
+    // =========================================================================
+    function renderProgressSegments() {
+      const wrap = document.getElementById("slide-progress-segments");
+      wrap.innerHTML = "";
+
+      SCENE_284_SLIDES.forEach((s, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.ariaLabel = `Go to ${s.panelHeading}`;
+        btn.className = `h-2 rounded-full transition-all ${
+          idx === currentSlideIdx
+            ? "bg-haven-lamp shadow-sm shadow-haven-lamp/60"
+            : idx < currentSlideIdx
+            ? "bg-haven-reed/65"
+            : "bg-white/15 hover:bg-white/30"
+        }`;
+        btn.addEventListener("click", () => goToSlide(idx));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderCutPanel() {
+      const slide = SCENE_284_SLIDES[currentSlideIdx];
+      const container = document.getElementById("cut-content-scroll");
+      container.classList.remove("slide-enter");
+      void container.offsetWidth; // trigger reflow for smooth fade-in
+      container.classList.add("slide-enter");
+
+      document.getElementById("panel-slide-heading").textContent = slide.panelHeading;
+      container.innerHTML = "";
+
+      const showScript = activeCut === "all" || activeCut === "script";
+      const showDirector = activeCut === "all" || activeCut === "director";
+      const showCameraman = activeCut === "all" || activeCut === "cameraman";
+      const showEnv = activeCut === "all" || activeCut === "environmental";
+
+      if (showScript) {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-haven-lamp/20 bg-haven-deep/65 p-4 space-y-3 font-script text-xs sm:text-sm";
+        box.innerHTML = `<div class="text-[10px] font-sans uppercase tracking-[0.2em] text-haven-lamp font-semibold">Screenplay Beat</div>`;
+
+        slide.scriptLines.forEach(lineObj => {
+          if (lineObj.type === "slug") {
+            const h = document.createElement("div");
+            h.className = "font-bold uppercase tracking-wide text-haven-lamp pt-1";
+            h.textContent = lineObj.text;
+            box.appendChild(h);
+          } else if (lineObj.type === "action") {
+            const p = document.createElement("p");
+            p.className = "text-haven-moon/85 leading-relaxed";
+            p.textContent = lineObj.text;
+            box.appendChild(p);
+          } else if (lineObj.type === "dialogue") {
+            const d = document.createElement("div");
+            d.className = "pl-3 sm:pl-6 py-1 border-l border-haven-lamp/30 space-y-0.5";
+            d.innerHTML = `
+              <div class="font-bold text-haven-lamp uppercase text-xs">${lineObj.character}</div>
+              ${lineObj.parenthetical ? `<div class="italic text-xs text-haven-moon/65">${lineObj.parenthetical}</div>` : ""}
+              <p class="text-haven-moon leading-relaxed">"${lineObj.line}"</p>
+            `;
+            box.appendChild(d);
+          }
+        });
+        container.appendChild(box);
+      }
+
+      if (showDirector) {
+        const dBox = document.createElement("div");
+        dBox.className = "rounded-xl border border-amber-400/25 bg-amber-950/20 p-4 space-y-1.5";
+        dBox.innerHTML = `
+          <div class="text-[11px] uppercase tracking-[0.18em] text-haven-lamp font-semibold">Director's Cut • Pacing &amp; Stillness</div>
+          <p class="text-xs sm:text-sm text-haven-moon/85 leading-relaxed">${slide.directorCut}</p>
+        `;
+        container.appendChild(dBox);
+      }
+
+      if (showCameraman) {
+        const cBox = document.createElement("div");
+        cBox.className = "rounded-xl border border-sky-400/25 bg-sky-950/20 p-4 space-y-1.5";
+        cBox.innerHTML = `
+          <div class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Cameraman Cut • Lens &amp; Light</div>
+          <p class="text-xs sm:text-sm text-haven-moon/85 leading-relaxed">${slide.cameramanCut}</p>
+        `;
+        container.appendChild(cBox);
+      }
+
+      if (showEnv) {
+        const eBox = document.createElement("div");
+        eBox.className = "rounded-xl border border-haven-reed/30 bg-emerald-950/20 p-4 space-y-1.5";
+        eBox.innerHTML = `
+          <div class="text-[11px] uppercase tracking-[0.18em] text-haven-reed font-semibold">Writer's Environmental Proposal</div>
+          <p class="text-xs sm:text-sm text-haven-moon/85 leading-relaxed">${slide.environmentalProposal}</p>
+        `;
+        container.appendChild(eBox);
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SCENE_284_SLIDES.length) return;
+      currentSlideIdx = idx;
+      const slide = SCENE_284_SLIDES[currentSlideIdx];
+
+      initStars(slide.starCount);
+      document.getElementById("reel-badge").textContent = slide.reel;
+      document.getElementById("atmosphere-tag").textContent = slide.atmosphere;
+      document.getElementById("slide-visual-title").textContent = slide.visualTitle;
+      document.getElementById("slide-visual-sub").textContent = slide.visualSub;
+      document.getElementById("breath-cue-pill").textContent = slide.breathCue;
+
+      document.getElementById("prev-slide-btn").disabled = currentSlideIdx === 0;
+      document.getElementById("next-slide-btn").disabled = currentSlideIdx === SCENE_284_SLIDES.length - 1;
+
+      renderProgressSegments();
+      renderCutPanel();
+    }
+
+    // =========================================================================
+    // 6. AUTO-ADVANCE REEL & GUIDED BREATH PACER CONTROLS
+    // =========================================================================
+    function startReelAutoPlay() {
+      stopReelAutoPlay();
+      isAutoPlayingReel = true;
+      document.getElementById("play-icon").textContent = "⏸";
+      document.getElementById("play-label").textContent = "Pause Reel";
+
+      reelTimerId = setInterval(() => {
+        const nextIdx = (currentSlideIdx + 1) % SCENE_284_SLIDES.length;
+        goToSlide(nextIdx);
+      }, reelIntervalMs);
+    }
+
+    function stopReelAutoPlay() {
+      isAutoPlayingReel = false;
+      clearInterval(reelTimerId);
+      document.getElementById("play-icon").textContent = "▶";
+      document.getElementById("play-label").textContent = "Play Movie Reel";
+    }
+
+    function updateBreathUI() {
+      const phase = BREATH_PHASES[breathPhaseIdx];
+      document.getElementById("breath-phase-label").textContent = `${phase.label} (${phase.seconds}s)`;
+      document.getElementById("breath-instruction-text").textContent = phase.text;
+      document.getElementById("breath-countdown").textContent = `${breathSecRemaining}s`;
+
+      const elapsedRatio = (phase.seconds - breathSecRemaining + 1) / phase.seconds;
+      document.getElementById("breath-meter-fill").style.width = `${Math.min(100, Math.round(elapsedRatio * 100))}%`;
+    }
+
+    function toggleBreathPacer() {
+      const btn = document.getElementById("guided-breath-toggle");
+      if (isBreathPacerRunning) {
+        isBreathPacerRunning = false;
+        clearInterval(breathIntervalId);
+        btn.textContent = "Start Guided Breath Pacer";
+        document.getElementById("breath-phase-label").textContent = "Paused • Mindful Reset";
+        return;
+      }
+
+      isBreathPacerRunning = true;
+      btn.textContent = "Pause Breath Pacer";
+      breathPhaseIdx = 0;
+      breathSecRemaining = BREATH_PHASES[0].seconds;
+      updateBreathUI();
+
+      breathIntervalId = setInterval(() => {
+        breathSecRemaining--;
+        if (breathSecRemaining <= 0) {
+          breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
+          breathSecRemaining = BREATH_PHASES[breathPhaseIdx].seconds;
+        }
+        updateBreathUI();
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.querySelectorAll(".cut-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeCut = tab.dataset.cut;
+        document.querySelectorAll(".cut-tab").forEach(t => {
+          if (t.dataset.cut === activeCut) {
+            t.className = "cut-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-haven-lamp text-haven-deep transition whitespace-nowrap";
+          } else {
+            t.className = "cut-tab px-3 py-1.5 rounded-lg text-xs font-medium text-haven-moon/80 hover:text-haven-lamp transition whitespace-nowrap";
+          }
+        });
+
+        const pillMap = {
+          all: "All Perspectives",
+          script: "Screenplay Only",
+          director: "Director's Cut",
+          cameraman: "Cameraman Cut",
+          environmental: "Environmental Proposal"
+        };
+        document.getElementById("active-cut-pill").textContent = pillMap[activeCut];
+        renderCutPanel();
+      });
+    });
+
+    document.getElementById("prev-slide-btn").addEventListener("click", () => {
+      stopReelAutoPlay();
+      if (currentSlideIdx > 0) goToSlide(currentSlideIdx - 1);
+    });
+
+    document.getElementById("next-slide-btn").addEventListener("click", () => {
+      stopReelAutoPlay();
+      if (currentSlideIdx < SCENE_284_SLIDES.length - 1) goToSlide(currentSlideIdx + 1);
+    });
+
+    document.getElementById("auto-play-btn").addEventListener("click", () => {
+      if (isAutoPlayingReel) stopReelAutoPlay();
+      else startReelAutoPlay();
+    });
+
+    document.getElementById("reel-pace-select").addEventListener("change", e => {
+      reelIntervalMs = parseInt(e.target.value, 10) || 12000;
+      if (isAutoPlayingReel) startReelAutoPlay();
+    });
+
+    document.getElementById("guided-breath-toggle").addEventListener("click", toggleBreathPacer);
+
+    function syncAudioUI(running) {
+      document.getElementById("audio-btn-icon").textContent = running ? "⏸" : "▶";
+      document.getElementById("audio-btn-text").textContent = running ? "Pause Relaxing Music" : "Start Relaxing Music";
+    }
+
+    document.getElementById("audio-toggle-btn").addEventListener("click", async () => {
+      if (soundscape.isRunning) {
+        soundscape.stop();
+        syncAudioUI(false);
+      } else {
+        await soundscape.start();
+        syncAudioUI(true);
+      }
+    });
+
+    document.getElementById("audio-mute-btn").addEventListener("click", () => {
+      const muted = soundscape.toggleMute();
+      const btn = document.getElementById("audio-mute-btn");
+      btn.textContent = muted ? "🔇 Muted" : "🔊 Sound On";
+    });
+
+    document.getElementById("master-volume-slider").addEventListener("input", e => {
+      const val = parseInt(e.target.value, 10);
+      document.getElementById("master-volume-val").textContent = `${val}%`;
+      soundscape.setVolume(val);
+    });
+
+    document.querySelectorAll(".sound-layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const layer = btn.dataset.layer;
+        const active = soundscape.toggleLayer(layer);
+        const stateSpan = btn.querySelector(".layer-state");
+        stateSpan.textContent = active ? "ON" : "OFF";
+        if (active) {
+          btn.classList.add("border-haven-lamp/40", "bg-haven-lamp/15");
+          btn.classList.remove("opacity-50");
+        } else {
+          btn.classList.remove("border-haven-lamp/40", "bg-haven-lamp/15");
+          btn.classList.add("opacity-50");
+        }
+      });
+    });
+
+    document.getElementById("sleep-timer-select").addEventListener("change", e => {
+      const mins = parseInt(e.target.value, 10);
+      if (mins > 0 && !soundscape.isRunning) {
+        soundscape.start().then(() => syncAudioUI(true));
+      }
+      updateSleepTimer(mins);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight") {
+        stopReelAutoPlay();
+        if (currentSlideIdx < SCENE_284_SLIDES.length - 1) goToSlide(currentSlideIdx + 1);
+      } else if (e.key === "ArrowLeft") {
+        stopReelAutoPlay();
+        if (currentSlideIdx > 0) goToSlide(currentSlideIdx - 1);
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        if (isAutoPlayingReel) stopReelAutoPlay();
+        else startReelAutoPlay();
+      }
+    });
+
+    // Initialize Player
+    goToSlide(0);
+    updateBreathUI();
+  </script>
+</body>
+</html>
